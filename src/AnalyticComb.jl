@@ -32,13 +32,22 @@ export
 
 	#transfer matrices, graphs, dynamical zeta & random mappings
 	transfer_matrix_moments, transfer_matrix_gf,
-	graph_walks_count, graph_closed_walks_gf, random_mapping_moments
+	graph_walks_count, graph_closed_walks_gf, random_mapping_moments,
+
+	#saddle-point large-deviation tails, run automata & periodic-Markov chains
+	transfer_matrix_cgf, transfer_matrix_saddlepoint_pval, saddlepoint_pval_from_cgf,
+	markov_bin_runs_automaton, markov_bin_runs_saddlepoint_pval, weighted_bin_runs_saddlepoint_pval,
+	pattern_markov_automaton, pattern_saddlepoint_pval,
+	estimate_periodic_markov_params, periodic_transfer_matrix_cgf,
+	periodic_transfer_matrix_moments, periodic_transfer_matrix_saddlepoint_pval,
+	periodic_markov_bin_runs_moments, periodic_markov_bin_runs_saddlepoint_pval
 
 include("operators.jl")
 include("misc.jl")
 include("parts_comps.jl")
 include("words_languages.jl")
 include("transfer_graphs.jl")
+include("saddlepoint_periodic.jl")
 
 
 end

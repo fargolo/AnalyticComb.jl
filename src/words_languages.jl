@@ -197,6 +197,10 @@ function weighted_bin_runs_moments(p, q, l, n; mode="count_ge")
         println("p + q must be equal to 1 and 1 <= l <= n")
         return (mean = NaN, var = NaN, std = NaN, count = NaN)
     end
+    if n > 64
+        aut = markov_bin_runs_automaton(q, p, q, p, Int(l); mode=mode, init_probs=(q, p))
+        return transfer_matrix_moments(aut.T, aut.mark_matrix, Int(n); init_dist=aut.init_dist, final_vec=aut.final_vec)
+    end
     return bgf_moments((z, u) -> weighted_bin_runs_bgf(p, q, l, z, u; mode=mode), n)
 end
 
@@ -335,6 +339,10 @@ function markov_bin_runs_moments(p00, p01, p10, p11, l::Integer, n::Integer; mod
     n >= 0 || throw(ArgumentError("Sequence length n must be >= 0, got $n"))
     if n == 0 || (l > n)
         return (mean = 0.0, var = 0.0, std = 0.0, count = 1.0)
+    end
+    if n > 64
+        aut = markov_bin_runs_automaton(p00, p01, p10, p11, Int(l); mode=mode, init_probs=init_probs)
+        return transfer_matrix_moments(aut.T, aut.mark_matrix, Int(n); init_dist=aut.init_dist, final_vec=aut.final_vec)
     end
     return bgf_moments(
         (z, u) -> markov_bin_runs_bgf(p00, p01, p10, p11, l, z, u; mode=mode, init_probs=init_probs),

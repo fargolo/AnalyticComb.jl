@@ -1,7 +1,7 @@
 name = "AnalyticComb"
 uuid = "8a73a7cf-268c-4a55-9a00-18d79986516d"
 authors = ["fargolo <felipe.c.argolo@protonmail.com> and contributors"]
-version = "2.0.4"
+version = "2.1.0"
 
 [deps]
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"

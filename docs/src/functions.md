@@ -54,3 +54,12 @@ Transfer-matrix BGF moments, directed/undirected graph walk generating functions
 Modules = [AnalyticComb]
 Pages   = ["transfer_graphs.jl"]
 ```
+
+# Saddle-point large deviations & periodic-Markov models
+
+Overflow-safe log-scaled transfer-matrix cumulant generating functions, Lugannani–Rice saddle-point tail probabilities, exact binary-run and KMP–Markov pattern automata, and cyclostationary (periodic-Markov) monodromy transfer matrices (Flajolet & Sedgewick, Chapters V.6, VIII.9, and IX.5–IX.10).
+
+```@autodocs
+Modules = [AnalyticComb]
+Pages   = ["saddlepoint_periodic.jl"]
+```

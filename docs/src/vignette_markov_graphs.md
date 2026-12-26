@@ -123,3 +123,30 @@ pole.persistence_gap   # 0.25 (= 1 / p11 - 1)
 
 **Data Interpretation:**
 In physical and physiological monitoring, an approach of $1/p_{11} - 1 \to 0^+$ indicates **critical slowing down** or **regime lock-in**: perturbations no longer break the active state, and the system lingers in persistent trajectories over progressively longer timescales.
+
+---
+
+## 5. Saddle-Point Large-Deviation Tails & Cyclostationary Models (`v2.1.0`)
+
+For long sequences ($n \ge 10^4$) or rare-event tails ($Z > 4$), exact `Taylor1` expansion is $O(n^2)$ and Gaussian approximations break down exponentially. `AnalyticComb.jl` provides overflow-safe $O(m^3 \log n)$ log-scaled transfer-matrix cumulant generating functions (`transfer_matrix_cgf`) and Lugannani–Rice saddle-point tail solvers (Flajolet & Sedgewick, Chapters V.6, VIII.9, and IX.5–IX.10):
+
+```julia
+# Deep-tail saddle-point p-value for Markov binary runs (n = 100_000, O(l^3 log n))
+sp = markov_bin_runs_saddlepoint_pval(0.85, 0.15, 0.45, 0.55, 3, 18_000, 100_000; mode="length_ge")
+sp.converged      # true
+sp.log_p_value    # finite log-probability without Float64 underflow
+sp.rate_function  # Cramér–Legendre large-deviation rate I_n(x_obs)
+sp.chernoff_bound # exact upper bound exp(-I_n(x_obs))
+
+# Cyclostationary (period-P) Markov chain via monodromy matrix squaring
+# Example: 3-phase periodic persistence (e.g. codon frame or seasonal cycle)
+params_P3 = [
+    (p00=0.90, p01=0.10, p10=0.20, p11=0.80),
+    (p00=0.70, p01=0.30, p10=0.60, p11=0.40),
+    (p00=0.80, p01=0.20, p10=0.40, p11=0.60),
+]
+pm = periodic_markov_bin_runs_moments(params_P3, 3, 300; mode="length_ge")
+psp = periodic_markov_bin_runs_saddlepoint_pval(params_P3, 3, round(Int, pm.mean + 3 * pm.std), 300; mode="length_ge")
+```
+
+These primitives power `SymbolicInference.jl` `v2.0`'s `tail_method=:saddlepoint` and `null_model=:periodic_markov` across `rqa_moments_test`, `streaming_rqa_moments_test`, `symbolic_word_test`, `cycle_asymmetry_test`, and `recurrence_persistence_scan`.
